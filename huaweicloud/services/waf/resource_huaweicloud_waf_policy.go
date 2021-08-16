@@ -255,7 +255,7 @@ func resourceWafPolicyV1Update(d *schema.ResourceData, meta interface{}) error {
 			},
 		}
 
-		logp.Printf("[DEBUG] update Opts: %#v", updateOpts)
+		logp.Printf("[DEBUG] updateOpts: %#v", updateOpts)
 		_, err = policies.Update(wafClient, d.Id(), updateOpts).Extract()
 		if err != nil {
 			return fmtp.Errorf("error updating WAF Policy: %s", err)

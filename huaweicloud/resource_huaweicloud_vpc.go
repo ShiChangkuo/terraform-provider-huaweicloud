@@ -210,7 +210,7 @@ func resourceVirtualPrivateCloudV1Update(d *schema.ResourceData, meta interface{
 
 	_, err = vpcs.Update(vpcClient, d.Id(), updateOpts).Extract()
 	if err != nil {
-		return fmtp.Errorf("Error updating Huaweicloud VPC: %s", err)
+		return fmtp.Errorf("Error updating Huaweicloud Vpc: %s", err)
 	}
 
 	//update tags
