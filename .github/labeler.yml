@@ -1,0 +1,25 @@
+categories:
+
+  - title: 'feat'
+    labels:
+      - 'feature'
+
+  - title: 'fix'
+    labels:
+      - 'bugfix'
+
+  - title: 'docs'
+    labels:
+      - 'documentation'
+
+  - title: 'test'
+    labels:
+      - 'test'
+
+  - title: 'refactor'
+    labels:
+      - 'refactor'
+
+  - title: 'chore'
+    labels:
+      - 'chore'
