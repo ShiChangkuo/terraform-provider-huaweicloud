@@ -40,14 +40,20 @@ jobs:
           if [ $failed -gt 0 ]; then
             reactions="confused,eyes"
           fi
-          echo "::set-output name=body::$body"
-          echo "::set-output name=commentLength::$commentLength"
-          echo "::set-output name=reactions::$reactions"
+          echo "commentBody=$body" >> $GITHUB_OUTPUT
+          echo "commentLength=$commentLength" >> $GITHUB_OUTPUT
+          echo "reactions=$reactions" >> $GITHUB_OUTPUT
 
       - name: Create comment
         uses: peter-evans/create-or-update-comment@v2
         if: ${{ steps.get-comment-body.outputs.commentLength > 0 }}
         with:
           issue-number: ${{ github.event.pull_request.number }}
-          body: ${{ steps.get-comment-body.outputs.body }}
+          body: ${{ steps.get-comment-body.outputs.commentBody }}
           reactions: ${{ steps.get-comment-body.outputs.reactions }}
+
+      - uses: actions/upload-artifact@v3
+        if: ${{ steps.get-comment-body.outputs.commentLength > 0 }}
+        with:
+          name: go-coverage
+          path: pr-acc-test.log
