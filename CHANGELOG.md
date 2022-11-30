@@ -3,7 +3,7 @@
 ## 1.43.0 (November 30, 2022)
 
 * **New Resurce:**
-  + `huaweicloud_codehub_repository` [GH-2354]
+  + `huaweicloud_codehub_repository` [GH-235c]
   + `huaweicloud_rds_backup` [GH-2467]
   + `huaweicloud_er_instance` [GH-2471]
   + `huaweicloud_er_vpc_attachment` [GH-2525]
