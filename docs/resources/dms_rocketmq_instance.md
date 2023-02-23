@@ -141,6 +141,15 @@ In addition to all arguments above, the following attributes are exported:
 
 * `resource_spec_code` - Indicates the resource specifications.
 
+* `cross_vpc_accesses` - Indicates the Access information of cross-VPC. The structure is documented below.
+
+The `cross_vpc_accesses` block supports:
+
+* `advertised_ip` - The advertised IP Address or domain name.
+* `listener_ip` - The listener IP address.
+* `port` - The port number.
+* `port_id` - The port ID associated with the address.
+
 ## Import
 
 The rocketmq instance can be imported using the `id`, e.g.
