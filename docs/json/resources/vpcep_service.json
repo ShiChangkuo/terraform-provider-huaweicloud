@@ -71,8 +71,7 @@
               },
               "service_type": {
                 "type": "string",
-                "computed": true,
-                "default": "interface"
+                "computed": true
               },
               "status": {
                 "type": "string",
