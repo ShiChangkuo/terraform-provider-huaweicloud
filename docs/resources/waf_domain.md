@@ -76,7 +76,7 @@ The following arguments are supported:
 
 * `keep_policy` - (Optional, Bool) Specifies whether to retain the policy when deleting a domain name.
   Defaults to true.
-
+  
 * `proxy` - (Optional, Bool) Specifies whether a proxy is configured.
 
 * `charging_mode` - (Optional, String, ForceNew) Specifies the charging mode of the domain. Valid values are *prePaid*

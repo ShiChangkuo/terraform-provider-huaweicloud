@@ -25,6 +25,7 @@ import (
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/cc"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/cce"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/cci"
+	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/ccm"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/cdm"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/cdn"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/ces"
@@ -32,6 +33,7 @@ import (
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/cloudtable"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/cmdb"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/cnad"
+	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/coc"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/codearts"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/cph"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/cpts"
@@ -401,8 +403,9 @@ func Provider() *schema.Provider {
 
 			"huaweicloud_bms_flavors": bms.DataSourceBmsFlavors(),
 
-			"huaweicloud_cbr_backup": cbr.DataSourceBackup(),
-			"huaweicloud_cbr_vaults": cbr.DataSourceVaults(),
+			"huaweicloud_cbr_backup":   cbr.DataSourceBackup(),
+			"huaweicloud_cbr_vaults":   cbr.DataSourceVaults(),
+			"huaweicloud_cbr_policies": cbr.DataSourcePolicies(),
 
 			"huaweicloud_cbh_instances": cbh.DataSourceCbhInstances(),
 
@@ -438,6 +441,8 @@ func Provider() *schema.Provider {
 			"huaweicloud_csms_secret_version": dew.DataSourceDewCsmsSecret(),
 			"huaweicloud_css_flavors":         css.DataSourceCssFlavors(),
 
+			"huaweicloud_dbss_flavors": dbss.DataSourceDbssFlavors(),
+
 			"huaweicloud_dcs_flavors":         dcs.DataSourceDcsFlavorsV2(),
 			"huaweicloud_dcs_maintainwindow":  dcs.DataSourceDcsMaintainWindow(),
 			"huaweicloud_dcs_instances":       dcs.DataSourceDcsInstance(),
@@ -456,6 +461,8 @@ func Provider() *schema.Provider {
 
 			"huaweicloud_dms_rocketmq_broker":    dms.DataSourceDmsRocketMQBroker(),
 			"huaweicloud_dms_rocketmq_instances": dms.DataSourceDmsRocketMQInstances(),
+			"huaweicloud_dms_rocketmq_topics":    dms.DataSourceDmsRocketMQTopics(),
+			"huaweicloud_dms_rocketmq_users":     dms.DataSourceDmsRocketMQUsers(),
 
 			"huaweicloud_dns_zones":      dns.DataSourceZones(),
 			"huaweicloud_dns_recordsets": dns.DataSourceRecordsets(),
@@ -463,11 +470,13 @@ func Provider() *schema.Provider {
 			"huaweicloud_eg_custom_event_channels": eg.DataSourceCustomEventChannels(),
 			"huaweicloud_eg_custom_event_sources":  eg.DataSourceCustomEventSources(),
 
-			"huaweicloud_enterprise_project": eps.DataSourceEnterpriseProject(),
+			"huaweicloud_enterprise_project":  eps.DataSourceEnterpriseProject(),
+			"huaweicloud_enterprise_projects": eps.DataSourceEnterpriseProjects(),
 
-			"huaweicloud_er_attachments":  er.DataSourceAttachments(),
-			"huaweicloud_er_instances":    er.DataSourceInstances(),
-			"huaweicloud_er_route_tables": er.DataSourceRouteTables(),
+			"huaweicloud_er_attachments":        er.DataSourceAttachments(),
+			"huaweicloud_er_instances":          er.DataSourceInstances(),
+			"huaweicloud_er_route_tables":       er.DataSourceRouteTables(),
+			"huaweicloud_er_availability_zones": er.DataSourceAvailabilityZones(),
 
 			"huaweicloud_evs_volumes":      evs.DataSourceEvsVolumesV2(),
 			"huaweicloud_fgs_dependencies": fgs.DataSourceFunctionGraphDependencies(),
@@ -499,16 +508,16 @@ func Provider() *schema.Provider {
 			"huaweicloud_identitycenter_groups":   identitycenter.DataSourceIdentityCenterGroups(),
 			"huaweicloud_identitycenter_users":    identitycenter.DataSourceIdentityCenterUsers(),
 
-			"huaweicloud_iec_bandwidths":     dataSourceIECBandWidths(),
-			"huaweicloud_iec_eips":           dataSourceIECNetworkEips(),
-			"huaweicloud_iec_flavors":        dataSourceIecFlavors(),
-			"huaweicloud_iec_images":         dataSourceIecImages(),
-			"huaweicloud_iec_keypair":        dataSourceIECKeypair(),
+			"huaweicloud_iec_bandwidths":     iec.DataSourceBandWidths(),
+			"huaweicloud_iec_eips":           iec.DataSourceNetworkEips(),
+			"huaweicloud_iec_flavors":        iec.DataSourceIecFlavors(),
+			"huaweicloud_iec_images":         iec.DataSourceIecImages(),
+			"huaweicloud_iec_keypair":        iec.DataSourceIECKeypair(),
 			"huaweicloud_iec_network_acl":    dataSourceIECNetworkACL(),
 			"huaweicloud_iec_port":           DataSourceIECPort(),
-			"huaweicloud_iec_security_group": dataSourceIECSecurityGroup(),
-			"huaweicloud_iec_server":         dataSourceIECServer(),
-			"huaweicloud_iec_sites":          dataSourceIecSites(),
+			"huaweicloud_iec_security_group": iec.DataSourceIECSecurityGroup(),
+			"huaweicloud_iec_server":         iec.DataSourceIECServer(),
+			"huaweicloud_iec_sites":          iec.DataSourceIecSites(),
 			"huaweicloud_iec_vpc":            DataSourceIECVpc(),
 			"huaweicloud_iec_vpc_subnets":    DataSourceIECVpcSubnets(),
 
@@ -528,11 +537,16 @@ func Provider() *schema.Provider {
 
 			"huaweicloud_lts_structuring_custom_templates": lts.DataSourceCustomTemplates(),
 
-			"huaweicloud_elb_certificate":   elb.DataSourceELBCertificateV3(),
-			"huaweicloud_elb_flavors":       elb.DataSourceElbFlavorsV3(),
-			"huaweicloud_elb_pools":         elb.DataSourcePools(),
-			"huaweicloud_elb_loadbalancers": elb.DataSourceElbLoadbalances(),
-			"huaweicloud_elb_listeners":     elb.DataSourceElbListeners(),
+			"huaweicloud_elb_certificate":       elb.DataSourceELBCertificateV3(),
+			"huaweicloud_elb_flavors":           elb.DataSourceElbFlavorsV3(),
+			"huaweicloud_elb_pools":             elb.DataSourcePools(),
+			"huaweicloud_elb_loadbalancers":     elb.DataSourceElbLoadbalances(),
+			"huaweicloud_elb_listeners":         elb.DataSourceElbListeners(),
+			"huaweicloud_elb_members":           elb.DataSourceElbMembers(),
+			"huaweicloud_elb_ipgroups":          elb.DataSourceElbIpGroups(),
+			"huaweicloud_elb_logtanks":          elb.DataSourceElbLogtanks(),
+			"huaweicloud_elb_l7rules":           elb.DataSourceElbL7rules(),
+			"huaweicloud_elb_security_policies": elb.DataSourceElbSecurityPolicies(),
 
 			"huaweicloud_nat_gateway": nat.DataSourcePublicGateway(),
 
@@ -603,6 +617,7 @@ func Provider() *schema.Provider {
 
 			"huaweicloud_vpn_gateway_availability_zones": vpn.DataSourceVpnGatewayAZs(),
 			"huaweicloud_vpn_gateways":                   vpn.DataSourceGateways(),
+			"huaweicloud_vpn_customer_gateways":          vpn.DataSourceVpnCustomerGateways(),
 
 			"huaweicloud_waf_certificate":         waf.DataSourceWafCertificateV1(),
 			"huaweicloud_waf_policies":            waf.DataSourceWafPoliciesV1(),
@@ -723,6 +738,7 @@ func Provider() *schema.Provider {
 			"huaweicloud_apig_signature":                   apig.ResourceSignature(),
 			"huaweicloud_apig_throttling_policy_associate": apig.ResourceThrottlingPolicyAssociate(),
 			"huaweicloud_apig_throttling_policy":           apig.ResourceApigThrottlingPolicyV2(),
+			"huaweicloud_apig_endpoint_whitelist":          apig.ResourceEndpointWhiteList(),
 
 			"huaweicloud_as_configuration":    as.ResourceASConfiguration(),
 			"huaweicloud_as_group":            as.ResourceASGroup(),
@@ -731,13 +747,15 @@ func Provider() *schema.Provider {
 			"huaweicloud_as_notification":     as.ResourceAsNotification(),
 			"huaweicloud_as_policy":           as.ResourceASPolicy(),
 			"huaweicloud_as_bandwidth_policy": as.ResourceASBandWidthPolicy(),
+			"huaweicloud_as_planned_task":     as.ResourcePlannedTask(),
 
 			"huaweicloud_bms_instance": bms.ResourceBmsInstance(),
 			"huaweicloud_bcs_instance": resourceBCSInstanceV2(),
 
-			"huaweicloud_cbr_checkpoint": cbr.ResourceCheckpoint(),
-			"huaweicloud_cbr_policy":     cbr.ResourcePolicy(),
-			"huaweicloud_cbr_vault":      cbr.ResourceVault(),
+			"huaweicloud_cbr_backup_share": cbr.ResourceBackupShare(),
+			"huaweicloud_cbr_checkpoint":   cbr.ResourceCheckpoint(),
+			"huaweicloud_cbr_policy":       cbr.ResourcePolicy(),
+			"huaweicloud_cbr_vault":        cbr.ResourceVault(),
 
 			"huaweicloud_cbh_instance": cbh.ResourceCBHInstance(),
 
@@ -761,6 +779,9 @@ func Provider() *schema.Provider {
 			"huaweicloud_cci_namespace":    cci.ResourceCciNamespace(),
 			"huaweicloud_cci_network":      cci.ResourceCciNetworkV1(),
 			"huaweicloud_cci_pvc":          cci.ResourcePersistentVolumeClaimV1(),
+
+			"huaweicloud_ccm_private_ca":          ccm.ResourcePrivateCertificateAuthority(),
+			"huaweicloud_ccm_private_certificate": ccm.ResourceCcmPrivateCertificate(),
 
 			"huaweicloud_cdm_cluster": cdm.ResourceCdmCluster(),
 			"huaweicloud_cdm_job":     cdm.ResourceCdmJob(),
@@ -793,12 +814,15 @@ func Provider() *schema.Provider {
 			"huaweicloud_compute_eip_associate":    ecs.ResourceComputeEIPAssociate(),
 			"huaweicloud_compute_volume_attach":    ecs.ResourceComputeVolumeAttach(),
 
+			"huaweicloud_coc_script": coc.ResourceScript(),
+
 			"huaweicloud_cph_server": cph.ResourceCphServer(),
 
 			"huaweicloud_cse_microservice":          cse.ResourceMicroservice(),
 			"huaweicloud_cse_microservice_engine":   cse.ResourceMicroserviceEngine(),
 			"huaweicloud_cse_microservice_instance": cse.ResourceMicroserviceInstance(),
 
+			"huaweicloud_csms_event":  dew.ResourceCsmsEvent(),
 			"huaweicloud_csms_secret": dew.ResourceCsmsSecret(),
 
 			"huaweicloud_css_cluster":       css.ResourceCssCluster(),
@@ -860,6 +884,7 @@ func Provider() *schema.Provider {
 			"huaweicloud_dns_ptrrecord":   dns.ResourceDNSPtrRecord(),
 			"huaweicloud_dns_recordset":   dns.ResourceDNSRecordset(),
 			"huaweicloud_dns_zone":        dns.ResourceDNSZone(),
+			"huaweicloud_dns_endpoint":    dns.ResourceDNSEndpoint(),
 
 			"huaweicloud_drs_job": drs.ResourceDrsJob(),
 
@@ -957,15 +982,16 @@ func Provider() *schema.Provider {
 			"huaweicloud_identitycenter_system_policy_attachment": identitycenter.ResourceSystemPolicyAttachment(),
 			"huaweicloud_identitycenter_account_assignment":       identitycenter.ResourceIdentityCenterAccountAssignment(),
 			"huaweicloud_identitycenter_custom_policy_attachment": identitycenter.ResourceCustomPolicyAttachment(),
+			"huaweicloud_identitycenter_custom_role_attachment":   identitycenter.ResourceCustomRoleAttachment(),
 
 			"huaweicloud_iec_eip":                 iec.ResourceIecNetworkEip(),
-			"huaweicloud_iec_keypair":             resourceIecKeypair(),
-			"huaweicloud_iec_network_acl":         resourceIecNetworkACL(),
-			"huaweicloud_iec_network_acl_rule":    resourceIecNetworkACLRule(),
-			"huaweicloud_iec_security_group":      resourceIecSecurityGroup(),
-			"huaweicloud_iec_security_group_rule": resourceIecSecurityGroupRule(),
-			"huaweicloud_iec_server":              resourceIecServer(),
-			"huaweicloud_iec_vip":                 resourceIecVipV1(),
+			"huaweicloud_iec_keypair":             iec.ResourceKeypair(),
+			"huaweicloud_iec_network_acl":         iec.ResourceNetworkACL(),
+			"huaweicloud_iec_network_acl_rule":    iec.ResourceNetworkACLRule(),
+			"huaweicloud_iec_security_group_rule": iec.ResourceIecSecurityGroupRule(),
+			"huaweicloud_iec_security_group":      iec.ResourceIecSecurityGroup(),
+			"huaweicloud_iec_server":              iec.ResourceIecServer(),
+			"huaweicloud_iec_vip":                 iec.ResourceIecVip(),
 			"huaweicloud_iec_vpc":                 iec.ResourceIecVpc(),
 			"huaweicloud_iec_vpc_subnet":          iec.ResourceIecSubnet(),
 
@@ -983,9 +1009,10 @@ func Provider() *schema.Provider {
 			"huaweicloud_iotda_device_certificate":  iotda.ResourceDeviceCertificate(),
 			"huaweicloud_iotda_device_linkage_rule": iotda.ResourceDeviceLinkageRule(),
 
-			"huaweicloud_kms_key":     dew.ResourceKmsKey(),
-			"huaweicloud_kps_keypair": dew.ResourceKeypair(),
-			"huaweicloud_kms_grant":   dew.ResourceKmsGrant(),
+			"huaweicloud_kms_key":                dew.ResourceKmsKey(),
+			"huaweicloud_kps_keypair":            dew.ResourceKeypair(),
+			"huaweicloud_kms_grant":              dew.ResourceKmsGrant(),
+			"huaweicloud_kms_dedicated_keystore": dew.ResourceKmsDedicatedKeystore(),
 
 			"huaweicloud_lb_certificate":  lb.ResourceCertificateV2(),
 			"huaweicloud_lb_l7policy":     lb.ResourceL7PolicyV2(),
@@ -1078,6 +1105,10 @@ func Provider() *schema.Provider {
 			"huaweicloud_rds_mysql_database":               rds.ResourceMysqlDatabase(),
 			"huaweicloud_rds_mysql_database_privilege":     rds.ResourceMysqlDatabasePrivilege(),
 			"huaweicloud_rds_pg_account":                   rds.ResourcePgAccount(),
+			"huaweicloud_rds_pg_database":                  rds.ResourcePgDatabase(),
+			"huaweicloud_rds_sqlserver_account":            rds.ResourceSQLServerAccount(),
+			"huaweicloud_rds_sqlserver_database":           rds.ResourceSQLServerDatabase(),
+			"huaweicloud_rds_sqlserver_database_privilege": rds.ResourceSQLServerDatabasePrivilege(),
 			"huaweicloud_rds_instance":                     rds.ResourceRdsInstance(),
 			"huaweicloud_rds_parametergroup":               rds.ResourceRdsConfiguration(),
 			"huaweicloud_rds_read_replica_instance":        rds.ResourceRdsReadReplicaInstance(),
@@ -1098,7 +1129,12 @@ func Provider() *schema.Provider {
 			"huaweicloud_sdrs_protected_instance": sdrs.ResourceProtectedInstance(),
 			"huaweicloud_sdrs_replication_attach": sdrs.ResourceReplicationAttach(),
 
-			"huaweicloud_secmaster_incident": secmaster.ResourceIncident(),
+			"huaweicloud_secmaster_incident":         secmaster.ResourceIncident(),
+			"huaweicloud_secmaster_indicator":        secmaster.ResourceIndicator(),
+			"huaweicloud_secmaster_alert":            secmaster.ResourceAlert(),
+			"huaweicloud_secmaster_alert_rule":       secmaster.ResourceAlertRule(),
+			"huaweicloud_secmaster_playbook":         secmaster.ResourcePlaybook(),
+			"huaweicloud_secmaster_playbook_version": secmaster.ResourcePlaybookVersion(),
 
 			"huaweicloud_servicestage_application":                 servicestage.ResourceApplication(),
 			"huaweicloud_servicestage_component_instance":          servicestage.ResourceComponentInstance(),
@@ -1168,7 +1204,7 @@ func Provider() *schema.Provider {
 			"huaweicloud_waf_address_group":                       waf.ResourceWafAddressGroup(),
 			"huaweicloud_waf_certificate":                         waf.ResourceWafCertificateV1(),
 			"huaweicloud_waf_cloud_instance":                      waf.ResourceCloudInstance(),
-			"huaweicloud_waf_domain":                              waf.ResourceWafDomainV1(),
+			"huaweicloud_waf_domain":                              waf.ResourceWafDomain(),
 			"huaweicloud_waf_policy":                              waf.ResourceWafPolicyV1(),
 			"huaweicloud_waf_rule_anti_crawler":                   waf.ResourceRuleAntiCrawler(),
 			"huaweicloud_waf_rule_blacklist":                      waf.ResourceWafRuleBlackListV1(),
